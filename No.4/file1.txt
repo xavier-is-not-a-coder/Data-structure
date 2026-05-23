@@ -1,0 +1,69 @@
+The (binary) heap data structure is an array object that we can view as a nearly
+complete binary tree (see Section B.5.3), as shown in Figure 6.1. Each node of
+the tree corresponds to an element of the array. The tree is completely ûlled on
+all levels except possibly the lowest, which is ûlled from the left up to a point.
+An array AŒ1 W n� that represents a heap is an object with an attribute A:heap-size,
+which represents how many elements in the heap are stored within array A. That
+is, although AŒ1 W n� may contain numbers, only the elements in AŒ1 W A:heap-size�,
+where 0 හ A:heap-size හ n, are valid elements of the heap. If A:heap-size D 0,
+then the heap is empty. The root of the tree is AŒ1�, and given the index i of a node,162 Chapter 6 Heapsort
+(a)
+16 14 10 8 7 9 3 2 4 1
+1 2 3 4 5 6 7 8 9 10
+(b)
+1
+2 3
+4 5 6 7
+8 9 10
+16
+14 10
+8 7 9 3
+2 4 1
+Figure 6.1 A max-heap viewed as (a) a binary tree and (b) an array. The number within the circle at
+each node in the tree is the value stored at that node. The number above a node is the corresponding
+index in the array. Above and below the array are lines showing parent-child relationships, with
+parents always to the left of their children. The tree has height 3, and the node at index 4 (with
+value 8) has height 1.
+there’s a simple way to compute the indices of its parent, left child, and right child
+with the one-line procedures PARENT, LEFT, and RIGHT.
+PARENT.i/
+1 return bi=2c
+LEFT.i/
+1 return 2i
+RIGHT.i/
+1 return 2i C 1
+On most computers, the LEFT procedure can compute 2i in one instruction by
+simply shifting the binary representation of i left by one bit position. Similarly, the
+RIGHT procedure can quickly compute 2i C1 by shifting the binary representation
+of i left by one bit position and then adding 1. The PARENT procedure can compute
+bi=2c by shifting i right one bit position. Good implementations of heapsort often
+implement these procedures as macros or inline procedures.
+There are two kinds of binary heaps: max-heaps and min-heaps. In both kinds,
+the values in the nodes satisfy a heap property, the speciûcs of which depend on
+the kind of heap. In a max-heap, the max-heap property is that for every node i
+other than the root,
+AŒPARENT.i/�  AŒi� ;6.1 Heaps 163
+that is, the value of a node is at most the value of its parent. Thus, the largest
+element in a max-heap is stored at the root, and the subtree rooted at a node contains
+values no larger than that contained at the node itself. A min-heap is organized in
+the opposite way: the min-heap property is that for every node i other than the
+root,
+AŒPARENT.i/� හ AŒi� :
+The smallest element in a min-heap is at the root.
+The heapsort algorithm uses max-heaps. Min-heaps commonly implement priority queues, which we discuss in Section 6.5. We’ll be precise in specifying whether
+we need a max-heap or a min-heap for any particular application, and when properties apply to either max-heaps or min-heaps, we just use the term <heap.=
+Viewing a heap as a tree, we deûne the height of a node in a heap to be the
+number of edges on the longest simple downward path from the node to a leaf, and
+we deûne the height of the heap to be the height of its root. Since a heap of n elements is based on a complete binary tree, its height is ‚.lg n/ (see Exercise 6.1-2).
+As we’ll see, the basic operations on heaps run in time at most proportional to the
+height of the tree and thus take O.lg n/ time. The remainder of this chapter presents
+some basic procedures and shows how they are used in a sorting algorithm and a
+priority-queue data structure.
+ The MAX-HEAPIFY procedure, which runs in O.lg n/ time, is the key to maintaining the max-heap property.
+ The BUILD-MAX-HEAP procedure, which runs in linear time, produces a maxheap from an unordered input array.
+ The HEAPSORT procedure, which runs in O.n lg n/ time, sorts an array in
+place.
+ The procedures MAX-HEAP-INSERT, MAX-HEAP-EXTRACT-MAX, MAXHEAP-INCREASE-KEY, and MAX-HEAP-MAXIMUM allow the heap data
+structure to implement a priority queue. They run in O.lg n/ time plus the
+time for mapping between objects being inserted into the priority queue and
+indices in the heap.
